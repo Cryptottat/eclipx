@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+.anchor/
+.DS_Store
+*.swp
+*.swo
+.env
+.env.local
+main.py
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+test-ledger/
