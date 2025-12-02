@@ -76,3 +76,5 @@ pub struct DeactivateStealthMode<'info> {
 }
 
 // touch: 06362ea9
+
+// touch: 69221754
