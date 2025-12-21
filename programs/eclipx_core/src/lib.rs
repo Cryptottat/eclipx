@@ -130,3 +130,5 @@ pub struct CompressedTxSubmitted {
 pub struct StealthModeDeactivated {
     pub authority: Pubkey,
 }
+
+// touch: 74b61d30
