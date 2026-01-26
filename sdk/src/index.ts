@@ -96,3 +96,5 @@ export { PrivacyState, TransactionRecord, EclipxConfig } from "./types";
 // touch: dd264077
 
 // touch: 20a4ffd6
+
+// touch: 164bbd7b
