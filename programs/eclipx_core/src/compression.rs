@@ -35,7 +35,7 @@ pub fn compute_merkle_root(leaves: &[[u8; 32]]) -> [u8; 32] {
 }
 
 fn hash_pair(data: &[u8; 64]) -> [u8; 32] {
-    use solana_program::hash::hash;
+    use anchor_lang::solana_program::hash::hash;
     let h = hash(data);
     h.to_bytes()
 }

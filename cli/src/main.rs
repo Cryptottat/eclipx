@@ -2,7 +2,9 @@ use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(name = "eclipx")]
-#[command(about = "Zero-knowledge privacy infrastructure for Solana. Stealth RPC tunneling, path obfuscation, and ZK-compressed transactions.")]
+#[command(
+    about = "Zero-knowledge privacy infrastructure for Solana. Stealth RPC tunneling, path obfuscation, and ZK-compressed transactions."
+)]
 #[command(version)]
 struct Cli {
     #[command(subcommand)]

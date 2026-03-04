@@ -1,10 +1,12 @@
 use anchor_lang::prelude::*;
 
-pub mod state;
+pub mod compression;
 pub mod contexts;
 pub mod errors;
-mod relay;
-mod compression;
+pub mod relay;
+pub mod state;
+
+pub use contexts::*;
 
 declare_id!("Ec1pXmjiR5DVFhbYr4urnUdFKNhKwgjJXwbkFCfCa5sM");
 
@@ -13,7 +15,7 @@ pub mod eclipx_core {
     use super::*;
 
     pub fn initialize_privacy_state(
-        ctx: Context<contexts::InitializePrivacyState>,
+        ctx: Context<InitializePrivacyState>,
         relay_count: u8,
         obfuscation_level: u8,
     ) -> Result<()> {
@@ -36,25 +38,20 @@ pub mod eclipx_core {
         Ok(())
     }
 
-    pub fn activate_stealth_mode(
-        ctx: Context<contexts::ActivateStealthMode>,
-    ) -> Result<()> {
+    pub fn activate_stealth_mode(ctx: Context<ActivateStealthMode>) -> Result<()> {
         let state = &mut ctx.accounts.privacy_state;
         require!(!state.is_active, errors::EclipxError::AlreadyActive);
 
         state.is_active = true;
         state.activated_at = Clock::get()?.unix_timestamp;
 
-        emit!(StealthModeActivated {
-            authority: state.authority,
-            timestamp: state.activated_at,
-        });
+        emit!(StealthModeActivated { authority: state.authority, timestamp: state.activated_at });
 
         Ok(())
     }
 
     pub fn submit_compressed_tx(
-        ctx: Context<contexts::SubmitCompressedTx>,
+        ctx: Context<SubmitCompressedTx>,
         zk_proof_hash: [u8; 32],
         merkle_root: [u8; 32],
         relay_path_hash: [u8; 32],
@@ -90,16 +87,12 @@ pub mod eclipx_core {
         Ok(())
     }
 
-    pub fn deactivate_stealth_mode(
-        ctx: Context<contexts::DeactivateStealthMode>,
-    ) -> Result<()> {
+    pub fn deactivate_stealth_mode(ctx: Context<DeactivateStealthMode>) -> Result<()> {
         let state = &mut ctx.accounts.privacy_state;
         require!(state.is_active, errors::EclipxError::StealthModeInactive);
         state.is_active = false;
 
-        emit!(StealthModeDeactivated {
-            authority: state.authority,
-        });
+        emit!(StealthModeDeactivated { authority: state.authority });
 
         Ok(())
     }
